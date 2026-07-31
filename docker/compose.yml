@@ -1,0 +1,18 @@
+name: btrql-exploration
+
+services:
+  btrql:
+    build:
+      context: .
+    image: btrql-sandbox
+    container_name: btrql-sandbox
+    volumes:
+      - ../workspace:/workspace
+    networks:
+      - airgap
+    cap_drop:
+      - ALL
+
+networks:
+  airgap:
+    internal: true
